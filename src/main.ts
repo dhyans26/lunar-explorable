@@ -6,11 +6,13 @@ import { hero } from './scenes/hero';
 import { phases } from './scenes/phases';
 import { spin } from './scenes/spin';
 import { tilt } from './scenes/tilt';
+import { title } from './scenes/title';
 import { runSteps } from './steps';
 
 const stage = (name: string) => document.querySelector<HTMLElement>(`[data-name="${name}"]`)!;
 
 runSteps({
+  title: title(stage('title')),
   hero: hero(stage('hero'), document.getElementById('tonight')!),
   phases: phases(stage('phases')),
   spin: spin(stage('spin')),

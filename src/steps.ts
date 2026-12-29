@@ -23,9 +23,10 @@ export function runSteps(scenes: Record<string, Scene>) {
   };
 
   const dots = steps.map((step, i) => {
-    const dot = h('button', { type: 'button', 'aria-label': step.querySelector('h1, h2')!.textContent! });
+    const dot = h('button', { type: 'button', 'aria-label': step.querySelector('h2')?.textContent ?? 'Title page' });
     dot.addEventListener('click', () => go(i));
-    document.querySelector('#dots')!.append(h('li', {}, dot));
+    // The title page has no panel, so it needs no dot. Back still returns to it.
+    if (!('full' in step.dataset)) document.querySelector('#dots')!.append(h('li', {}, dot));
     return dot;
   });
 
@@ -80,7 +81,8 @@ export function runSteps(scenes: Record<string, Scene>) {
     stages.forEach((el) => (el.hidden = el.dataset.name !== name));
     dots.forEach((dot, n) => (n === i ? dot.setAttribute('aria-current', 'step') : dot.removeAttribute('aria-current')));
     back.disabled = i === 0;
-    next.textContent = i === 0 ? 'Start' : i === steps.length - 1 ? 'Restart' : 'Next';
+    next.textContent = i === steps.length - 1 ? 'Restart' : 'Next';
+    document.body.classList.toggle('full', 'full' in step.dataset);
     panel.scrollTop = 0;
     update();
     scenes[name].enter?.(step.dataset);

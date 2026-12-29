@@ -2,7 +2,7 @@
  * Art lookup. Drop a drawing in src/art/ named after a piece below (png, webp, jpg or svg)
  * and it replaces the placeholder of the same name. No code changes needed.
  */
-export type ArtName = 'moon-near' | 'moon-far' | 'moon-top' | 'earth-top' | 'sun' | 'corona' | 'horizon' | 'stars';
+export type ArtName = 'moon-near' | 'moon-far' | 'moon-top' | 'earth-top' | 'sun' | 'corona' | 'horizon' | 'stars' | 'title';
 
 const drawings = import.meta.glob<string>('./art/*.{png,webp,jpg,svg}', { eager: true, query: '?url', import: 'default' });
 const placeholders = import.meta.glob<string>('./art/placeholders/*.svg', { eager: true, query: '?url', import: 'default' });
