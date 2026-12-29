@@ -2,9 +2,10 @@ import { coveredFraction } from '../moon';
 import { art, artMask, choices, draggable, h, s, set } from '../svg';
 
 const W = 800;
-const H = 450;
-const MID = { x: W / 2, y: H / 2 };
-const START = { x: 620, y: 150 };
+const H = 500;
+/** Where everything lines up. The sun sits higher to leave room for the people watching. */
+const MIDS = { solar: { x: W / 2, y: 190 }, lunar: { x: W / 2, y: H / 2 } };
+const START = { x: 620, y: 130 };
 
 const SUN_R = 70;
 const SOLAR_MOON_R = 76; // a touch bigger than the sun, so it covers the bumps in the drawing too
@@ -17,11 +18,13 @@ export function eclipse(root: HTMLElement) {
   let mode: Mode = 'solar';
   let pos = { ...START };
 
-  const corona = art('corona', 480, 480, MID.x, MID.y);
+  const corona = art('corona', 480, 480, MIDS.solar.x, MIDS.solar.y);
   const dark = s('rect', { width: W, height: H, class: 'night' });
-  const sun = art('sun', SUN_R * 2 * 1.5, SUN_R * 2 * 1.5, MID.x, MID.y);
+  const sun = art('sun', SUN_R * 2 * 1.5, SUN_R * 2 * 1.5, MIDS.solar.x, MIDS.solar.y);
   const solarSky = s('g', {}, s('rect', { width: W, height: H, class: 'day' }), dark, corona, sun);
-  const lunarSky = s('g', {}, s('rect', { width: W, height: H, class: 'night' }), art('stars', W, W, MID.x, MID.y), s('circle', { cx: MID.x, cy: MID.y, r: UMBRA_R, class: 'umbra-outline' }));
+  const watchers = art('horizon', W, W / 4, W / 2, H - W / 8);
+  watchers.classList.add('watchers');
+  const lunarSky = s('g', {}, s('rect', { width: W, height: H, class: 'night' }), art('stars', W, W, MIDS.lunar.x, MIDS.lunar.y), s('circle', { cx: MIDS.lunar.x, cy: MIDS.lunar.y, r: UMBRA_R, class: 'umbra-outline' }));
 
   const { mask, ref } = artMask('moon-near', LUNAR_MOON_R * 2);
   const umbra = s('circle', { r: UMBRA_R, class: 'umbra-on-moon' });
@@ -34,24 +37,26 @@ export function eclipse(root: HTMLElement) {
     copper,
   );
   const moon = s('g', { tabindex: 0, role: 'slider', 'aria-label': 'Moon. Use the arrow keys to move it', 'aria-valuemin': 0, 'aria-valuemax': 100 }, silhouette, fullMoon);
-  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'sky wide' }, solarSky, lunarSky, moon);
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'sky wide' }, solarSky, lunarSky, moon, watchers);
   const status = h('strong');
 
   function render() {
     const solar = mode === 'solar';
-    const d = Math.hypot(pos.x - MID.x, pos.y - MID.y);
+    const mid = MIDS[mode];
+    const d = Math.hypot(pos.x - mid.x, pos.y - mid.y);
     const covered = solar ? coveredFraction(SUN_R, SOLAR_MOON_R, d) : coveredFraction(LUNAR_MOON_R, UMBRA_R, d);
     const total = covered === 1;
 
-    solarSky.style.display = silhouette.style.display = solar ? '' : 'none';
+    solarSky.style.display = watchers.style.display = silhouette.style.display = solar ? '' : 'none';
     lunarSky.style.display = fullMoon.style.display = solar ? 'none' : '';
     // Daylight barely fades until the sun is almost gone, then drops fast.
     const night = total ? 0.92 : covered ** 8 * 0.6;
     set(dark, { opacity: night });
+    watchers.style.filter = `brightness(${1 - night * 0.6})`;
     set(corona, { opacity: total ? 1 : 0 });
     set(sun, { opacity: total ? 0 : 1 }); // hides the drawn rays, which stick out past the moon
     silhouette.classList.toggle('total', total);
-    set(umbra, { cx: MID.x - pos.x, cy: MID.y - pos.y });
+    set(umbra, { cx: mid.x - pos.x, cy: mid.y - pos.y });
     umbra.style.display = total ? 'none' : '';
     set(copper, { opacity: total ? 1 : 0 });
 

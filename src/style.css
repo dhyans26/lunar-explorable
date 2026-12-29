@@ -71,6 +71,7 @@ figcaption, .note { color: var(--chalk-dim); font-size: 1rem; margin-top: 0.5rem
 .night { fill: var(--night); }
 .silhouette { fill: #7db4da; stroke: var(--chalk); stroke-width: 2; stroke-dasharray: 3 7; }
 .silhouette.total { fill: var(--night); stroke: none; }
+.watchers { pointer-events: none; } /* the moon can still be dragged behind them */
 .umbra-outline { fill: none; stroke: var(--chalk-dim); stroke-width: 2; stroke-dasharray: 3 9; }
 .umbra-on-moon { fill: var(--night); opacity: 0.85; }
 .copper { fill: var(--copper); mix-blend-mode: multiply; }
