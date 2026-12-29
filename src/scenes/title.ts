@@ -1,7 +1,8 @@
 import { artUrl } from '../art';
 import { shadedMoon } from '../shaded-moon';
 import type { Scene } from '../steps';
-import { h, s } from '../svg';
+import { h } from '../svg';
+import { nightScene, panelButton } from './night';
 
 const SECONDS_PER_MONTH = 16;
 
@@ -12,17 +13,8 @@ export function title(root: HTMLElement): Scene {
   let frame = 0;
   moon.setPhase(phase);
 
-  const start = h('button', { type: 'button', class: 'start' }, 'Start');
-  start.addEventListener('click', () => document.querySelector<HTMLButtonElement>('#next')!.click());
-
-  root.append(
-    h('img', { class: 'title-stars', src: artUrl('stars'), alt: '' }),
-    h('img', { class: 'title-ground', src: artUrl('horizon'), alt: '' }),
-    h('div', { class: 'title-front' },
-      h('h1', {}, h('img', { src: artUrl('title'), alt: 'Why does the moon change shape?' })),
-      h('div', { class: 'title-side' }, s('svg', { viewBox: '-101 -101 202 202', 'aria-hidden': 'true' }, moon.el), start),
-    ),
-  );
+  const words = h('h1', {}, h('img', { src: artUrl('title'), alt: 'Why does the moon change shape?' }));
+  nightScene(root, [words], moon.el, [panelButton('Start', 'next', 'start')]);
 
   return {
     enter() {

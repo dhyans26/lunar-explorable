@@ -105,12 +105,12 @@ figcaption, .note { color: var(--chalk-dim); font-size: 1rem; line-height: 1.5; 
 .umbra-on-moon { fill: var(--night); opacity: 0.85; }
 .copper { fill: var(--copper); mix-blend-mode: multiply; }
 
-/* Title page. --u is one pixel of the 1600-wide ground drawing; the grass is about 60 of them deep. */
-.scene[data-name='title'] { --ground: max(100vw, 50rem); --u: calc(var(--ground) / 1600); position: relative; padding: 0; background: var(--night); overflow: hidden; }
+/* Opening and closing. --u is one pixel of the 1600-wide ground drawing; the grass is about 60 of them deep. */
+.scene.night-scene { --ground: max(100vw, 50rem); --u: calc(var(--ground) / 1600); position: relative; padding: 0; background: var(--night); overflow: hidden; }
 /* Stars fade out behind the lettering, so none stick out from the letters. */
-.title-stars { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mask-image: linear-gradient(to right, transparent 57%, #000 66%); }
-.title-ground { position: absolute; bottom: 0; left: 0; width: var(--ground); max-width: none; }
-.title-front {
+.night-stars { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mask-image: linear-gradient(to right, transparent 57%, #000 66%); }
+.night-ground { position: absolute; bottom: 0; left: 0; width: var(--ground); max-width: none; }
+.night-front {
   position: absolute;
   inset: 1.5rem 3vw calc(var(--u) * 140);
   display: grid;
@@ -118,19 +118,25 @@ figcaption, .note { color: var(--chalk-dim); font-size: 1rem; line-height: 1.5; 
   justify-content: space-between;
   gap: 8vw;
 }
-.title-front h1 { min-height: 0; }
-.title-front h1 img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: left center; }
-.title-side { min-height: 0; container-type: size; display: grid; place-content: center; justify-items: center; gap: 1.25rem; }
-.title-side svg { width: min(100cqw, 100cqh - 5rem); }
+.night-words { min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; }
+.night-words > :has(img) { flex: 0 1 100%; min-height: 0; }
+.night-words img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: left center; }
+.night-words .typed { font-size: clamp(2.5rem, 7.5vw, 7rem); line-height: 1.05; }
+.night-words p { font-size: clamp(1.0625rem, 1.8vw, 1.625rem); max-width: 26em; }
+.night-buttons { display: flex; gap: 0.75rem; }
+.night-side { min-height: 0; container-type: size; display: grid; place-content: center; justify-items: center; gap: 1.25rem; }
+.night-side svg { width: min(100cqw, 100cqh - 5rem); }
 .start { min-width: 11rem; padding: 0.6rem 2rem; font-size: 1.375rem; font-weight: 700; background: var(--sun); color: var(--night); border-color: var(--sun); }
 .start:hover { background: #fff27a; }
+.quiet { font-size: 1.125rem; }
+.quiet:hover { background: var(--paper); }
 .start:focus-visible { outline-color: var(--chalk); }
 @media (max-aspect-ratio: 1) {
-  .scene[data-name='title'] { --ground: max(160vw, 50rem); }
-  .title-stars { mask-image: linear-gradient(to bottom, transparent 40%, #000 48%, #000 78%, transparent 84%); }
-  .title-ground { left: calc(var(--u) * -400); }
-  .title-front { inset: 1.25rem 1.25rem calc(var(--u) * 400); grid-template: minmax(0, 6fr) minmax(0, 7fr) / minmax(0, 1fr); gap: 1rem; }
-  .title-side { place-content: center end; }
+  .scene.night-scene { --ground: max(160vw, 50rem); }
+  .night-stars { mask-image: linear-gradient(to bottom, transparent 40%, #000 48%, #000 78%, transparent 84%); }
+  .night-ground { left: calc(var(--u) * -400); }
+  .night-front { inset: 1.25rem 1.25rem calc(var(--u) * 400); grid-template: minmax(0, 6fr) minmax(0, 7fr) / minmax(0, 1fr); gap: 1rem; }
+  .night-side { place-content: center end; }
 }
 
 /* Controls */
