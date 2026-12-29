@@ -123,6 +123,9 @@ figcaption, .note { color: var(--chalk-dim); font-size: 1rem; line-height: 1.5; 
 .night-words img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: left center; }
 .night-words .typed { font-size: clamp(2.5rem, 7.5vw, 7rem); line-height: 1.05; }
 .night-words p { font-size: clamp(1.0625rem, 1.8vw, 1.625rem); max-width: 26em; }
+.night-words a { color: var(--sun); text-underline-offset: 0.2em; }
+.night-words a:hover { text-decoration-thickness: 3px; }
+.night-words a:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 2px; }
 .night-buttons { display: flex; gap: 0.75rem; }
 .night-side { min-height: 0; container-type: size; display: grid; place-content: center; justify-items: center; gap: 1.25rem; }
 .night-side svg { width: min(100cqw, 100cqh - 5rem); }

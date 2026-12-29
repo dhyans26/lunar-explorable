@@ -5,6 +5,8 @@ import type { Scene } from '../steps';
 import { h } from '../svg';
 import { nightScene, panelButton } from './night';
 
+const PROFILE = 'https://github.com/dhyans26';
+const REPO = `${PROFILE}/lunar-explorable`;
 const WORDS = 'Now go outside and look up!';
 
 /** The closing. Shows tonight's real moon. Uses src/art/ending.png for the big words once it exists. */
@@ -20,6 +22,9 @@ export function ending(root: HTMLElement): Scene {
     ? "Tonight the moon is new, so you probably won't find it. And now you know why."
     : `Tonight's moon is ${phaseName(e) === 'Full moon' ? 'full' : `a ${phaseName(e).toLowerCase()}`}, about ${lit}% lit. And now you know why.`;
 
-  nightScene(root, [heading, h('p', {}, tonight)], moon.el, [panelButton('Back', 'back', 'quiet'), panelButton('Start again', 'next', 'start')]);
+  const link = (text: string, href: string) => h('a', { href, target: '_blank', rel: 'noopener' }, text);
+  const credits = h('p', { class: 'credits' }, 'Created by ', link('dhyan', PROFILE), "! Liked it? It's ", link('open source on GitHub', REPO), ', feel free to give it a star :)');
+
+  nightScene(root, [heading, h('p', {}, tonight), credits], moon.el, [panelButton('Back', 'back', 'quiet'), panelButton('Start again', 'next', 'start')]);
   return {};
 }
