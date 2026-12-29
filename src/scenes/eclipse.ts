@@ -1,0 +1,88 @@
+import { coveredFraction } from '../moon';
+import { art, choices, draggable, h, s, set, uid } from '../svg';
+
+const W = 800;
+const H = 450;
+const MID = { x: W / 2, y: H / 2 };
+const START = { x: 620, y: 150 };
+
+const SUN_R = 70;
+const SOLAR_MOON_R = 73; // a touch bigger than the sun, so totality is possible
+const LUNAR_MOON_R = 48;
+const UMBRA_R = 130; // Earth's shadow is about 2.7 moons wide out there
+
+type Mode = 'solar' | 'lunar';
+
+export function eclipse(root: HTMLElement) {
+  let mode: Mode = 'solar';
+  let pos = { ...START };
+
+  const corona = art('corona', 420, 420, MID.x, MID.y);
+  const dark = s('rect', { width: W, height: H, class: 'night' });
+  const sun = art('sun', SUN_R * 2 * 1.5, SUN_R * 2 * 1.5, MID.x, MID.y);
+  const solarSky = s('g', {}, s('rect', { width: W, height: H, class: 'day' }), dark, corona, sun);
+  const lunarSky = s('g', {}, s('rect', { width: W, height: H, class: 'night' }), art('stars', W, W, MID.x, MID.y), s('circle', { cx: MID.x, cy: MID.y, r: UMBRA_R, class: 'umbra-outline' }));
+
+  const clip = uid('moon');
+  const umbra = s('circle', { r: UMBRA_R, class: 'umbra-on-moon' });
+  const copper = s('circle', { r: LUNAR_MOON_R, class: 'copper' });
+  const silhouette = s('circle', { r: SOLAR_MOON_R, class: 'silhouette' });
+  const fullMoon = s('g', {},
+    s('clipPath', { id: clip }, s('circle', { r: LUNAR_MOON_R })),
+    art('moon-near', LUNAR_MOON_R * 2),
+    s('g', { 'clip-path': `url(#${clip})` }, umbra),
+    copper,
+  );
+  const moon = s('g', { tabindex: 0, role: 'slider', 'aria-label': 'Moon. Use the arrow keys to move it', 'aria-valuemin': 0, 'aria-valuemax': 100 }, silhouette, fullMoon);
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'sky wide' }, solarSky, lunarSky, moon);
+  const status = h('strong');
+
+  function render() {
+    const solar = mode === 'solar';
+    const d = Math.hypot(pos.x - MID.x, pos.y - MID.y);
+    const covered = solar ? coveredFraction(SUN_R, SOLAR_MOON_R, d) : coveredFraction(LUNAR_MOON_R, UMBRA_R, d);
+    const total = covered === 1;
+
+    solarSky.style.display = silhouette.style.display = solar ? '' : 'none';
+    lunarSky.style.display = fullMoon.style.display = solar ? 'none' : '';
+    // Daylight barely fades until the sun is almost gone, then drops fast.
+    const night = total ? 0.92 : covered ** 8 * 0.6;
+    set(dark, { opacity: night });
+    set(corona, { opacity: total ? 1 : 0 });
+    set(sun, { opacity: total ? 0 : 1 }); // hides the drawn rays, which stick out past the moon
+    silhouette.classList.toggle('total', total);
+    set(umbra, { cx: MID.x - pos.x, cy: MID.y - pos.y });
+    umbra.style.display = total ? 'none' : '';
+    set(copper, { opacity: total ? 1 : 0 });
+
+    const pct = Math.floor(covered * 100);
+    const what = solar ? 'solar eclipse' : 'lunar eclipse';
+    status.textContent = total ? `Total ${what}` : covered > 0 ? `Partial ${what}, ${pct}% covered` : 'No eclipse';
+    set(moon, { transform: `translate(${pos.x} ${pos.y})`, 'aria-valuenow': pct, 'aria-valuetext': status.textContent });
+  }
+  const move = (x: number, y: number) => {
+    pos = { x: Math.min(W, Math.max(0, x)), y: Math.min(H, Math.max(0, y)) };
+    render();
+  };
+
+  draggable(svg, moon, () => pos, move);
+  moon.addEventListener('keydown', (ev) => {
+    const step = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[ev.key];
+    if (!step) return;
+    ev.preventDefault();
+    move(pos.x + step[0], pos.y + step[1]);
+  });
+
+  root.append(
+    svg,
+    h('div', { class: 'controls' },
+      choices<Mode>('Eclipse', [['solar', 'Solar'], ['lunar', 'Lunar']], mode, (m) => {
+        mode = m;
+        pos = { ...START };
+        render();
+      }),
+      h('p', { class: 'readout' }, status),
+    ),
+  );
+  render();
+}
