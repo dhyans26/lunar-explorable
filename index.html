@@ -11,7 +11,9 @@
   <body>
     <!--
       Each <section> is one step, in order. Edit, add or reorder them freely.
-      data-scene picks the picture. data-spins, data-tilt and data-eclipse set it up.
+      data-scene picks the picture. data-moon, data-spins, data-tilt and data-eclipse set it up.
+      data-goal keeps Next locked until the reader makes it happen, then swaps "try" for "done".
+      Goals: full-moon, far-side, total-solar, total-lunar.
     -->
     <aside class="panel" aria-label="Story">
       <div class="steps" aria-live="polite">
@@ -28,11 +30,14 @@
           <p class="try">Drag the little moon around the Earth and watch the sky.</p>
         </section>
 
-        <section id="shadow" data-scene="phases">
+        <section id="shadow" data-scene="phases" data-moon="50" data-goal="full-moon">
           <h2>The dark part isn't Earth's shadow</h2>
           <p>Lots of people think it is! It's really just the moon's own night side.</p>
           <p>Earth's shadow points away from the sun, and the moon rarely touches it.</p>
-          <p class="try">Can you make a full moon? Look at where it has to be.</p>
+          <div class="goal">
+            <p class="try">Can you make a full moon?</p>
+            <p class="done">You did it! The moon has to be opposite the sun, so we see its whole bright half.</p>
+          </div>
         </section>
 
         <section id="face" data-scene="spin" data-spins="1">
@@ -42,10 +47,18 @@
           <p class="try">Drag it all the way around. The face never changes.</p>
         </section>
 
-        <section id="far-side" data-scene="spin" data-spins="0">
+        <section id="far-side" data-scene="spin" data-spins="0" data-moon="60" data-goal="far-side">
           <h2>What if it didn't spin?</h2>
           <p>Then we'd get to see the far side, once every trip.</p>
-          <p class="try">I've stopped the spin. Drag the moon to the other side of the Earth.</p>
+          <div class="goal">
+            <p class="try">I've stopped the spin. Drag the moon until you find the far side.</p>
+            <div class="done">
+              <p>There it is! Nobody had ever seen it until a spacecraft called Luna 3 took this photo in 1959.</p>
+              <a class="photo" href="https://commons.wikimedia.org/wiki/File:Luna_3_moon.jpg" target="_blank" rel="noopener">
+                <img src="/src/photos/luna-3-far-side.jpg" width="1000" height="770" alt="Grainy black and white photo of the far side of the moon, mostly pale with a few dark patches. Opens the original on Wikimedia Commons." />
+              </a>
+            </div>
+          </div>
         </section>
 
         <section id="flat" data-scene="tilt" data-tilt="0">
@@ -66,17 +79,22 @@
           <p>Those few weeks are called eclipse season. They're the yellow dots.</p>
         </section>
 
-        <section id="solar" data-scene="eclipse" data-eclipse="solar">
+        <section id="solar" data-scene="eclipse" data-eclipse="solar" data-goal="total-solar">
           <h2>Make a solar eclipse</h2>
           <p>A new moon has its dark side to us, so you'd normally never see it up there.</p>
-          <p class="try">Drag it over the sun. Cover it completely!</p>
+          <div class="goal">
+            <p class="try">Drag it over the sun. Cover it completely!</p>
+            <p class="done">Totality! That glow is the corona, the sun's outer air. Normally the sun is too bright for us to see it.</p>
+          </div>
         </section>
 
-        <section id="lunar" data-scene="eclipse" data-eclipse="lunar">
+        <section id="lunar" data-scene="eclipse" data-eclipse="lunar" data-goal="total-lunar">
           <h2>Now a lunar eclipse</h2>
           <p>This time the moon is full, and the dashed circle is Earth's shadow.</p>
-          <p class="try">Slide the moon all the way in.</p>
-          <p>That copper colour is sunlight bending through Earth's air: every sunrise and sunset in the world, all at once.</p>
+          <div class="goal">
+            <p class="try">Slide the moon all the way in.</p>
+            <p class="done">That copper glow is sunlight bending through Earth's air: every sunrise and sunset in the world, all at once.</p>
+          </div>
         </section>
       </div>
 

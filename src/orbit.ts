@@ -68,5 +68,5 @@ export function createOrbit(opts: { start: number; shaded: boolean; onChange: (e
     go(e + step);
   });
 
-  return { svg, button, render, stop, setTurns(n: number) { turns = n; render(); } };
+  return { svg, button, render, stop, moveTo: go, setTurns(n: number) { turns = n; render(); } };
 }

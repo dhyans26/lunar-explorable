@@ -1,6 +1,6 @@
 import { wrap } from '../moon';
 import { createOrbit } from '../orbit';
-import type { Scene } from '../steps';
+import { announce, type Scene } from '../steps';
 import { art, artMask, choices, h, s, set } from '../svg';
 
 const R = 130;
@@ -22,6 +22,7 @@ export function spin(root: HTMLElement): Scene {
       const offset = wrap((turns - 1) * e + 180) - 180;
       set(strip, { transform: `translate(${(offset / 360) * R * 4} 0)` });
       const away = Math.abs(offset);
+      if (away > 160) announce('far-side');
       seen.textContent = away < 45 ? 'Earth sees the near side' : away > 135 ? 'Earth sees the far side' : 'Earth sees some of both';
     },
   });
@@ -43,7 +44,8 @@ export function spin(root: HTMLElement): Scene {
   );
   orbit.render();
   return {
-    enter({ spins }) {
+    enter({ spins, moon }) {
+      if (moon) orbit.moveTo(Number(moon));
       if (!spins) return;
       picker.querySelector<HTMLInputElement>(`input[value="${spins}"]`)!.checked = true;
       setTurns(spins);

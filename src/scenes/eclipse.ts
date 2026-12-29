@@ -1,5 +1,5 @@
 import { coveredFraction } from '../moon';
-import type { Scene } from '../steps';
+import { announce, type Scene } from '../steps';
 import { art, artMask, draggable, h, s, set } from '../svg';
 
 const W = 800;
@@ -60,6 +60,8 @@ export function eclipse(root: HTMLElement): Scene {
     set(umbra, { cx: mid.x - pos.x, cy: mid.y - pos.y });
     umbra.style.display = total ? 'none' : '';
     set(copper, { opacity: total ? 1 : 0 });
+
+    if (total) announce(solar ? 'total-solar' : 'total-lunar');
 
     const pct = Math.floor(covered * 100);
     const what = solar ? 'solar eclipse' : 'lunar eclipse';

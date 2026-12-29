@@ -1,7 +1,7 @@
 import { litFraction, phaseName } from '../moon';
 import { createOrbit } from '../orbit';
 import { shadedMoon } from '../shaded-moon';
-import type { Scene } from '../steps';
+import { announce, type Scene } from '../steps';
 import { art, h, s } from '../svg';
 
 export function phases(root: HTMLElement): Scene {
@@ -19,6 +19,7 @@ export function phases(root: HTMLElement): Scene {
     onChange(e) {
       moon.setPhase(e);
       name.textContent = phaseName(e);
+      if (phaseName(e) === 'Full moon') announce('full-moon');
       lit.textContent = `${Math.round(litFraction(e) * 100)}% lit`;
     },
   });
@@ -30,5 +31,10 @@ export function phases(root: HTMLElement): Scene {
     h('div', { class: 'controls' }, orbit.button, h('p', { class: 'readout' }, name, lit)),
   );
   orbit.render();
-  return { leave: orbit.stop };
+  return {
+    enter({ moon: at }) {
+      if (at) orbit.moveTo(Number(at));
+    },
+    leave: orbit.stop,
+  };
 }

@@ -26,3 +26,5 @@ Use PNG or WebP with a transparent background, or SVG.
 | `stars` | 1600 × 1600 | Stars only, transparent. The top and bottom get cropped in the eclipse scene. |
 
 Colours are at the top of `src/style.css`. The words are in `index.html`, one `<section>` per step.
+
+The photo of the far side is by Luna 3 (1959), public domain, from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Luna_3_moon.jpg).
