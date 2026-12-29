@@ -1,5 +1,6 @@
 import { coveredFraction } from '../moon';
-import { art, artMask, choices, draggable, h, s, set } from '../svg';
+import type { Scene } from '../steps';
+import { art, artMask, draggable, h, s, set } from '../svg';
 
 const W = 800;
 const H = 500;
@@ -14,7 +15,7 @@ const UMBRA_R = 130; // Earth's shadow is about 2.7 moons wide out there
 
 type Mode = 'solar' | 'lunar';
 
-export function eclipse(root: HTMLElement) {
+export function eclipse(root: HTMLElement): Scene {
   let mode: Mode = 'solar';
   let pos = { ...START };
 
@@ -79,15 +80,15 @@ export function eclipse(root: HTMLElement) {
   });
 
   root.append(
-    svg,
-    h('div', { class: 'controls' },
-      choices<Mode>('Eclipse', [['solar', 'Solar'], ['lunar', 'Lunar']], mode, (m) => {
-        mode = m;
-        pos = { ...START };
-        render();
-      }),
-      h('p', { class: 'readout' }, status),
-    ),
+    h('div', { class: 'art' }, svg),
+    h('div', { class: 'controls' }, h('p', { class: 'readout' }, status)),
   );
   render();
+  return {
+    enter({ eclipse: kind }) {
+      mode = kind as Mode;
+      pos = { ...START };
+      render();
+    },
+  };
 }

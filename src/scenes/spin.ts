@@ -1,10 +1,11 @@
 import { wrap } from '../moon';
 import { createOrbit } from '../orbit';
+import type { Scene } from '../steps';
 import { art, artMask, choices, h, s, set } from '../svg';
 
 const R = 130;
 
-export function spin(root: HTMLElement) {
+export function spin(root: HTMLElement): Scene {
   let turns = 1;
   const { mask, ref } = artMask('moon-near', R * 2);
   // Near and far sides laid out edge to edge, sliding behind a moon-shaped window.
@@ -24,19 +25,29 @@ export function spin(root: HTMLElement) {
       seen.textContent = away < 45 ? 'Earth sees the near side' : away > 135 ? 'Earth sees the far side' : 'Earth sees some of both';
     },
   });
+  const setTurns = (v: string) => {
+    turns = Number(v);
+    orbit.setTurns(turns);
+  };
+  const picker = choices('Spins per orbit', [['0', 'None'], ['1', 'One (real)'], ['2', 'Two']], '1', setTurns);
   root.append(
-    h('div', { class: 'pair' },
+    h('div', { class: 'art' }, h('div', { class: 'pair' },
       h('figure', {}, orbit.svg, h('figcaption', {}, 'From above')),
       h('figure', {}, view, h('figcaption', {}, 'From Earth')),
-    ),
+    )),
     h('div', { class: 'controls' },
-      choices('Spins per orbit', [['0', 'None'], ['1', 'One (real)'], ['2', 'Two']], '1', (v) => {
-        turns = Number(v);
-        orbit.setTurns(turns);
-      }),
+      picker,
       orbit.button,
       h('p', { class: 'readout' }, seen),
     ),
   );
   orbit.render();
+  return {
+    enter({ spins }) {
+      if (!spins) return;
+      picker.querySelector<HTMLInputElement>(`input[value="${spins}"]`)!.checked = true;
+      setTurns(spins);
+    },
+    leave: orbit.stop,
+  };
 }

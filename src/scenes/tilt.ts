@@ -1,4 +1,5 @@
 import { LUNAR_LIMIT, REAL_TILT, SOLAR_LIMIT, yearOfPasses, type Pass } from '../moon';
+import type { Scene } from '../steps';
 import { art, h, label, s, set } from '../svg';
 
 const EARTH = { x: 430, y: 120 };
@@ -17,7 +18,7 @@ function row(kind: Pass['kind'], y: number, limit: number, title: string) {
   return { g, dots };
 }
 
-export function tilt(root: HTMLElement) {
+export function tilt(root: HTMLElement): Scene {
   // Side view at the time of year when the tilt matters most. The angle is true; sizes and distances are not.
   const line = s('g', {},
     s('line', { x1: -ORBIT, x2: ORBIT, class: 'orbit-line' }),
@@ -29,7 +30,7 @@ export function tilt(root: HTMLElement) {
     s('path', { d: `M${EARTH.x} ${EARTH.y - 24}L800 ${EARTH.y - 13}V${EARTH.y + 13}L${EARTH.x} ${EARTH.y + 24}Z`, class: 'umbra' }),
     s('g', { transform: `translate(${EARTH.x} ${EARTH.y})` }, line, art('earth-top', 56)),
     label('New moon', EARTH.x - ORBIT, 60),
-    label('Full moon', EARTH.x + ORBIT - 10, 60),
+    label('Full moon', 796, 60, 'end'),
   );
   const rows = { new: row('new', 275, SOLAR_LIMIT, 'New moons'), full: row('full', 440, LUNAR_LIMIT, 'Full moons') };
   const svg = s('svg', { viewBox: '0 0 800 510', role: 'img', 'aria-label': 'The tilted orbit from the side, and a year of new and full moons plotted by how far they miss' }, side, rows.new.g, rows.full.g);
@@ -52,9 +53,16 @@ export function tilt(root: HTMLElement) {
   slider.addEventListener('input', render);
 
   root.append(
-    h('div', { class: 'scroller' }, svg),
+    h('div', { class: 'art tilt' }, svg),
     h('p', { class: 'note' }, 'Each dot is one pass. Inside the band, the moon is close enough to the line to make an eclipse somewhere on Earth.'),
     h('div', { class: 'controls' }, h('label', { for: 'tilt-slider' }, 'Orbit tilt'), slider, angle, h('p', { class: 'readout' }, count)),
   );
   render();
+  return {
+    enter({ tilt: degrees }) {
+      if (!degrees) return;
+      slider.value = degrees;
+      render();
+    },
+  };
 }

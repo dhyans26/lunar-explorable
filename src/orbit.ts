@@ -12,7 +12,7 @@ export function createOrbit(opts: { start: number; shaded: boolean; onChange: (e
 
   const moonArt = art('moon-top', 60);
   const moonMask = artMask('moon-top', 60);
-  const moon = s('g', { tabindex: 0, role: 'slider', 'aria-label': "Moon's position around Earth", 'aria-valuemin': 0, 'aria-valuemax': 359 }, s('circle', { r: 44, class: 'hit' }), moonArt);
+  const moon = s('g', { tabindex: 0, role: 'slider', 'aria-label': "Moon's position around Earth", 'aria-valuemin': 0, 'aria-valuemax': 359 }, s('circle', { r: 64, class: 'hit' }), moonArt);
   const earth = s('g', { transform: `translate(${C} ${C})` }, art('earth-top', 96));
   if (opts.shaded) {
     // The sun is on the left, so the right half is dark, cut to the shape of each drawing.
@@ -68,5 +68,5 @@ export function createOrbit(opts: { start: number; shaded: boolean; onChange: (e
     go(e + step);
   });
 
-  return { svg, button, render, setTurns(n: number) { turns = n; render(); } };
+  return { svg, button, render, stop, setTurns(n: number) { turns = n; render(); } };
 }

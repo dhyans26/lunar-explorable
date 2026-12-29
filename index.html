@@ -9,73 +9,90 @@
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
-    <header class="hero">
-      <div class="hero-text">
-        <h1>Why the moon changes shape</h1>
-        <p id="tonight"></p>
+    <!--
+      Each <section> is one step, in order. Edit, add or reorder them freely.
+      data-scene picks the picture. data-spins, data-tilt and data-eclipse set it up.
+    -->
+    <aside class="panel" aria-label="Story">
+      <div class="steps" aria-live="polite">
+        <section id="start" data-scene="hero">
+          <h1>Why the moon changes shape</h1>
+          <p id="tonight"></p>
+          <p>Next week it'll look different. Let's find out why.</p>
+        </section>
+
+        <section id="half" data-scene="phases">
+          <h2>Half the moon is always lit</h2>
+          <p>The sun is off to the left, so the moon's left half is bright wherever it goes.</p>
+          <p>What changes is how much of that bright half faces us.</p>
+          <p class="try">Drag the little moon around the Earth and watch the sky.</p>
+        </section>
+
+        <section id="shadow" data-scene="phases">
+          <h2>The dark part isn't Earth's shadow</h2>
+          <p>Lots of people think it is! It's really just the moon's own night side.</p>
+          <p>Earth's shadow points away from the sun, and the moon rarely touches it.</p>
+          <p class="try">Can you make a full moon? Look at where it has to be.</p>
+        </section>
+
+        <section id="face" data-scene="spin" data-spins="1">
+          <h2>We only ever see one face</h2>
+          <p>The moon spins exactly once each time it goes around us.</p>
+          <p>So the same side, marked in green, always points our way.</p>
+          <p class="try">Drag it all the way around. The face never changes.</p>
+        </section>
+
+        <section id="far-side" data-scene="spin" data-spins="0">
+          <h2>What if it didn't spin?</h2>
+          <p>Then we'd get to see the far side, once every trip.</p>
+          <p class="try">I've stopped the spin. Drag the moon to the other side of the Earth.</p>
+        </section>
+
+        <section id="flat" data-scene="tilt" data-tilt="0">
+          <h2>Shouldn't there be an eclipse every month?</h2>
+          <p>Every month the moon passes between us and the sun, then swings around behind us.</p>
+          <p>If its orbit were flat, every single pass would line up. That's 24 eclipses a year!</p>
+        </section>
+
+        <section id="tilted" data-scene="tilt" data-tilt="5.1">
+          <h2>But the orbit is tilted</h2>
+          <p>Only by about 5°, but that's enough. The moon usually passes above or below the line, and misses.</p>
+          <p class="try">Slide the tilt and watch the eclipses come and go.</p>
+        </section>
+
+        <section id="season" data-scene="tilt" data-tilt="5.1">
+          <h2>Twice a year, it lines up</h2>
+          <p>The moon has to cross the line twice on every trip. Now and then, it crosses just as it's new or full.</p>
+          <p>Those few weeks are called eclipse season. They're the yellow dots.</p>
+        </section>
+
+        <section id="solar" data-scene="eclipse" data-eclipse="solar">
+          <h2>Make a solar eclipse</h2>
+          <p>A new moon has its dark side to us, so you'd normally never see it up there.</p>
+          <p class="try">Drag it over the sun. Cover it completely!</p>
+        </section>
+
+        <section id="lunar" data-scene="eclipse" data-eclipse="lunar">
+          <h2>Now a lunar eclipse</h2>
+          <p>This time the moon is full, and the dashed circle is Earth's shadow.</p>
+          <p class="try">Slide the moon all the way in.</p>
+          <p>That copper colour is sunlight bending through Earth's air: every sunrise and sunset in the world, all at once.</p>
+        </section>
       </div>
-      <div id="hero-moon"></div>
-    </header>
 
-    <main>
-      <section aria-labelledby="phases-title">
-        <div class="prose">
-          <h2 id="phases-title">Half the moon is always lit</h2>
-          <p>
-            Sunlight comes from the left, so the left half of the moon is bright wherever it goes.
-            What changes is how much of that bright half faces you.
-          </p>
-          <p>Drag the moon around the Earth and watch the sky.</p>
-        </div>
-        <div id="phases" class="scene"></div>
-        <div class="prose">
-          <p>
-            The dark part isn't Earth's shadow. It's just the moon's own night side.
-            Earth's shadow points the other way, and the moon rarely touches it.
-          </p>
-        </div>
-      </section>
+      <nav class="nav" aria-label="Steps">
+        <ol id="dots"></ol>
+        <button type="button" id="back">Back</button>
+        <button type="button" id="next">Next</button>
+      </nav>
+    </aside>
 
-      <section aria-labelledby="spin-title">
-        <div class="prose">
-          <h2 id="spin-title">You only ever see one face</h2>
-          <p>
-            The moon spins exactly once per trip around us, so the same side always points our way.
-            Change the spin and drag the moon to see the side we never get.
-          </p>
-        </div>
-        <div id="spin" class="scene"></div>
-      </section>
-
-      <section aria-labelledby="tilt-title">
-        <div class="prose">
-          <h2 id="tilt-title">So why isn't there an eclipse every month?</h2>
-          <p>
-            Every month the moon passes between us and the sun, then swings around behind us.
-            If its orbit were flat, each pass would make an eclipse. But the orbit is tilted by about 5°,
-            so the moon usually passes above or below the line.
-          </p>
-          <p>Flatten the orbit, then tilt it back.</p>
-        </div>
-        <div id="tilt" class="scene"></div>
-        <div class="prose">
-          <p>
-            Twice a year the tilt stops mattering, because the moon crosses the line just as it's new or full.
-            Those few weeks are eclipse season.
-          </p>
-        </div>
-      </section>
-
-      <section aria-labelledby="eclipse-title">
-        <div class="prose">
-          <h2 id="eclipse-title">Line it up yourself</h2>
-          <p>
-            A new moon can cover the sun. A full moon can slip into Earth's shadow.
-            Drag the moon until everything lines up.
-          </p>
-        </div>
-        <div id="eclipse" class="scene"></div>
-      </section>
+    <main class="stage">
+      <div class="scene" data-name="hero" hidden></div>
+      <div class="scene" data-name="phases" hidden></div>
+      <div class="scene" data-name="spin" hidden></div>
+      <div class="scene" data-name="tilt" hidden></div>
+      <div class="scene" data-name="eclipse" hidden></div>
     </main>
   </body>
 </html>

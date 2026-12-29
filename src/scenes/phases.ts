@@ -1,9 +1,10 @@
 import { litFraction, phaseName } from '../moon';
 import { createOrbit } from '../orbit';
 import { shadedMoon } from '../shaded-moon';
+import type { Scene } from '../steps';
 import { art, h, s } from '../svg';
 
-export function phases(root: HTMLElement) {
+export function phases(root: HTMLElement): Scene {
   const moon = shadedMoon(110);
   const sky = s('svg', { viewBox: '0 0 480 480', class: 'sky', 'aria-hidden': 'true' },
     art('stars', 480, 480, 240, 222), // nudged up so no star sits on anyone's head
@@ -22,11 +23,12 @@ export function phases(root: HTMLElement) {
     },
   });
   root.append(
-    h('div', { class: 'pair' },
+    h('div', { class: 'art' }, h('div', { class: 'pair' },
       h('figure', {}, orbit.svg, h('figcaption', {}, 'From above')),
       h('figure', {}, sky, h('figcaption', {}, 'From the ground')),
-    ),
+    )),
     h('div', { class: 'controls' }, orbit.button, h('p', { class: 'readout' }, name, lit)),
   );
   orbit.render();
+  return { leave: orbit.stop };
 }
