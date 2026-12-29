@@ -5,7 +5,8 @@
   --day: #8fc3e6;
   --chalk: #f4f3ea;
   --chalk-dim: #c3d0e6;
-  --sun: #ffcf4a;
+  --sun: #fce300;
+  --moon: #dedede; /* the pale edge of the moon drawing */
   --copper: #c9553a;
 }
 
@@ -51,6 +52,9 @@ figcaption, .note { color: var(--chalk-dim); font-size: 1rem; margin-top: 0.5rem
 .sky { background: var(--night); border-radius: 14px 20px 12px 22px; }
 
 .shade { fill: var(--night); opacity: 0.88; }
+/* Fills the gaps between the near and far sides as they slide past. */
+.moon-base { fill: var(--moon); }
+.art-mask { mask-type: alpha; }
 .orbit { overflow: visible; }
 .orbit-line { fill: none; stroke: var(--chalk-dim); stroke-width: 2; stroke-dasharray: 3 9; stroke-linecap: round; }
 .hit { fill: transparent; }

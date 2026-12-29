@@ -33,6 +33,14 @@ export function label(text: string, x: number, y: number, anchor = 'middle') {
 let ids = 0;
 export const uid = (prefix: string) => `${prefix}-${++ids}`;
 
+/** A mask in the shape of a drawing, centred on 0,0. */
+export function artMask(name: ArtName, size: number) {
+  const id = uid('mask');
+  const box = { x: -size, y: -size, width: size * 2, height: size * 2 }; // roomy, so the art can rotate
+  const shape = art(name, size);
+  return { shape, mask: s('mask', { id, class: 'art-mask', maskUnits: 'userSpaceOnUse', ...box }, shape), ref: `url(#${id})` };
+}
+
 /** Calls onMove with SVG coordinates while the handle is dragged. The grab offset is kept, so it never jumps. */
 export function draggable(svg: SVGSVGElement, handle: SVGElement, current: () => { x: number; y: number }, onMove: (x: number, y: number) => void) {
   let grab: { x: number; y: number } | null = null;

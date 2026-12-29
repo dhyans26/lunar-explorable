@@ -1,18 +1,17 @@
 import { wrap } from '../moon';
 import { createOrbit } from '../orbit';
-import { art, choices, h, s, set, uid } from '../svg';
+import { art, artMask, choices, h, s, set } from '../svg';
 
 const R = 130;
 
 export function spin(root: HTMLElement) {
   let turns = 1;
-  const clip = uid('disc');
-  // Near and far sides laid out edge to edge, sliding behind a round window.
+  const { mask, ref } = artMask('moon-near', R * 2);
+  // Near and far sides laid out edge to edge, sliding behind a moon-shaped window.
   const strip = s('g', {}, ...[-2, -1, 0, 1, 2].map((i) => art(i % 2 ? 'moon-far' : 'moon-near', R * 2, R * 2, i * R * 2)));
   const view = s('svg', { viewBox: '0 0 480 480', class: 'sky', 'aria-hidden': 'true' },
-    s('clipPath', { id: clip }, s('circle', { r: R })),
     art('stars', 480, 480, 240, 240),
-    s('g', { transform: 'translate(240 240)' }, s('g', { 'clip-path': `url(#${clip})` }, strip)),
+    s('g', { transform: 'translate(240 240)' }, mask, s('g', { mask: ref }, s('rect', { x: -R, y: -R, width: R * 2, height: R * 2, class: 'moon-base' }), strip)),
   );
   const seen = h('strong');
   const orbit = createOrbit({

@@ -1,5 +1,5 @@
 import { coveredFraction } from '../moon';
-import { art, choices, draggable, h, s, set, uid } from '../svg';
+import { art, artMask, choices, draggable, h, s, set } from '../svg';
 
 const W = 800;
 const H = 450;
@@ -7,7 +7,7 @@ const MID = { x: W / 2, y: H / 2 };
 const START = { x: 620, y: 150 };
 
 const SUN_R = 70;
-const SOLAR_MOON_R = 73; // a touch bigger than the sun, so totality is possible
+const SOLAR_MOON_R = 76; // a touch bigger than the sun, so it covers the bumps in the drawing too
 const LUNAR_MOON_R = 48;
 const UMBRA_R = 130; // Earth's shadow is about 2.7 moons wide out there
 
@@ -17,20 +17,20 @@ export function eclipse(root: HTMLElement) {
   let mode: Mode = 'solar';
   let pos = { ...START };
 
-  const corona = art('corona', 420, 420, MID.x, MID.y);
+  const corona = art('corona', 480, 480, MID.x, MID.y);
   const dark = s('rect', { width: W, height: H, class: 'night' });
   const sun = art('sun', SUN_R * 2 * 1.5, SUN_R * 2 * 1.5, MID.x, MID.y);
   const solarSky = s('g', {}, s('rect', { width: W, height: H, class: 'day' }), dark, corona, sun);
   const lunarSky = s('g', {}, s('rect', { width: W, height: H, class: 'night' }), art('stars', W, W, MID.x, MID.y), s('circle', { cx: MID.x, cy: MID.y, r: UMBRA_R, class: 'umbra-outline' }));
 
-  const clip = uid('moon');
+  const { mask, ref } = artMask('moon-near', LUNAR_MOON_R * 2);
   const umbra = s('circle', { r: UMBRA_R, class: 'umbra-on-moon' });
-  const copper = s('circle', { r: LUNAR_MOON_R, class: 'copper' });
+  const copper = s('rect', { x: -LUNAR_MOON_R, y: -LUNAR_MOON_R, width: LUNAR_MOON_R * 2, height: LUNAR_MOON_R * 2, mask: ref, class: 'copper' });
   const silhouette = s('circle', { r: SOLAR_MOON_R, class: 'silhouette' });
   const fullMoon = s('g', {},
-    s('clipPath', { id: clip }, s('circle', { r: LUNAR_MOON_R })),
+    mask,
     art('moon-near', LUNAR_MOON_R * 2),
-    s('g', { 'clip-path': `url(#${clip})` }, umbra),
+    s('g', { mask: ref }, umbra),
     copper,
   );
   const moon = s('g', { tabindex: 0, role: 'slider', 'aria-label': 'Moon. Use the arrow keys to move it', 'aria-valuemin': 0, 'aria-valuemax': 100 }, silhouette, fullMoon);

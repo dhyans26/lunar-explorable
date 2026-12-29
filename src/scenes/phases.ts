@@ -1,12 +1,13 @@
-import { litFraction, phaseName, shadowPath } from '../moon';
+import { litFraction, phaseName } from '../moon';
 import { createOrbit } from '../orbit';
-import { art, h, s, set } from '../svg';
+import { shadedMoon } from '../shaded-moon';
+import { art, h, s } from '../svg';
 
 export function phases(root: HTMLElement) {
-  const shade = s('path', { class: 'shade' });
+  const moon = shadedMoon(110);
   const sky = s('svg', { viewBox: '0 0 480 480', class: 'sky', 'aria-hidden': 'true' },
-    art('stars', 480, 480, 240, 240),
-    s('g', { transform: 'translate(240 190)' }, art('moon-near', 220), shade),
+    art('stars', 480, 480, 240, 222), // nudged up so no star sits on anyone's head
+    s('g', { transform: 'translate(240 190)' }, moon.el),
     art('horizon', 480, 120, 240, 420),
   );
   const name = h('strong');
@@ -15,7 +16,7 @@ export function phases(root: HTMLElement) {
     start: 50,
     shaded: true,
     onChange(e) {
-      set(shade, { d: shadowPath(e, 110) });
+      moon.setPhase(e);
       name.textContent = phaseName(e);
       lit.textContent = `${Math.round(litFraction(e) * 100)}% lit`;
     },

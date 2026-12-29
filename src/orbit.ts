@@ -1,5 +1,5 @@
 import { elongationAt, orbitPosition, phaseName, wrap } from './moon';
-import { art, draggable, h, s, set } from './svg';
+import { art, artMask, draggable, h, s, set } from './svg';
 
 const C = 240;
 const R = 165;
@@ -11,11 +11,15 @@ export function createOrbit(opts: { start: number; shaded: boolean; onChange: (e
   let turns = 1;
 
   const moonArt = art('moon-top', 60);
+  const moonMask = artMask('moon-top', 60);
   const moon = s('g', { tabindex: 0, role: 'slider', 'aria-label': "Moon's position around Earth", 'aria-valuemin': 0, 'aria-valuemax': 359 }, s('circle', { r: 44, class: 'hit' }), moonArt);
   const earth = s('g', { transform: `translate(${C} ${C})` }, art('earth-top', 96));
   if (opts.shaded) {
-    moon.append(s('path', { d: 'M0 -30A30 30 0 0 1 0 30Z', class: 'shade' }));
-    earth.append(s('path', { d: 'M0 -48A48 48 0 0 1 0 48Z', class: 'shade' }));
+    // The sun is on the left, so the right half is dark, cut to the shape of each drawing.
+    const night = (size: number, mask: string) => s('g', { mask }, s('rect', { y: -size, width: size, height: size * 2, class: 'shade' }));
+    const earthMask = artMask('earth-top', 96);
+    moon.append(moonMask.mask, night(60, moonMask.ref));
+    earth.append(earthMask.mask, night(96, earthMask.ref));
   }
 
   const svg = s('svg', { viewBox: '0 0 480 480', class: 'orbit' }, s('circle', { cx: C, cy: C, r: R, class: 'orbit-line' }));
@@ -26,7 +30,7 @@ export function createOrbit(opts: { start: number; shaded: boolean; onChange: (e
     const p = orbitPosition(e, R);
     set(moon, { transform: `translate(${C + p.x} ${C + p.y})`, 'aria-valuenow': Math.round(e) % 360, 'aria-valuetext': phaseName(e) });
     // moon-top is drawn with the near side pointing right, so this keeps it aimed at Earth when turns = 1.
-    set(moonArt, { transform: `rotate(${-turns * e})` });
+    for (const el of [moonArt, moonMask.shape]) set(el, { transform: `rotate(${-turns * e})` });
     opts.onChange(e);
   }
   const go = (next: number) => {

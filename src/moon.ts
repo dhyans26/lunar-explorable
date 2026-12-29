@@ -35,17 +35,6 @@ export function elongationOn(date: Date): number {
   return wrap((days / SYNODIC_MONTH) * 360);
 }
 
-/** SVG path for the unlit part of a moon centred on 0,0, as seen from the northern hemisphere. */
-export function shadowPath(elongation: number, r: number): string {
-  const e = wrap(elongation);
-  const waxing = e <= 180;
-  const crescent = Math.cos(rad(e)) > 0;
-  const rx = r * Math.abs(Math.cos(rad(e)));
-  const limb = waxing ? 0 : 1;
-  const terminator = waxing === crescent ? 0 : 1;
-  return `M0 ${-r}A${r} ${r} 0 0 ${limb} 0 ${r}A${rx} ${r} 0 0 ${terminator} 0 ${-r}Z`;
-}
-
 /** Orbit seen from above the north pole, sun to the left. SVG y points down. */
 export const orbitPosition = (e: number, r: number) => ({ x: -Math.cos(rad(e)) * r, y: Math.sin(rad(e)) * r });
 export const elongationAt = (x: number, y: number) => wrap((Math.atan2(y, -x) * 180) / Math.PI);
