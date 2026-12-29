@@ -18,6 +18,9 @@ function row(kind: Pass['kind'], y: number, limit: number, title: string) {
   return { g, dots };
 }
 
+/** Same styles as the dots in the chart, so the key always matches. */
+const keyDot = (cls: string) => s('svg', { viewBox: '0 0 22 22', 'aria-hidden': 'true' }, s('circle', { cx: 11, cy: 11, r: 9, class: cls }));
+
 export function tilt(root: HTMLElement): Scene {
   // Side view at the time of year when the tilt matters most. The angle is true; sizes and distances are not.
   const line = s('g', {},
@@ -54,7 +57,7 @@ export function tilt(root: HTMLElement): Scene {
 
   root.append(
     h('div', { class: 'art tilt' }, svg),
-    h('p', { class: 'note' }, 'Each dot is one pass. Inside the band, the moon is close enough to the line to make an eclipse somewhere on Earth.'),
+    h('p', { class: 'note key' }, h('span', {}, keyDot('pass hit-pass'), 'Eclipse somewhere on Earth'), h('span', {}, keyDot('pass'), 'Missed, no eclipse')),
     h('div', { class: 'controls' }, h('label', { for: 'tilt-slider' }, 'Orbit tilt'), slider, angle, h('p', { class: 'readout' }, count)),
   );
   render();

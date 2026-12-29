@@ -74,6 +74,10 @@ svg text { fill: var(--chalk); font-size: 17px; }
 figure { margin: 0; }
 figcaption, .note { color: var(--chalk-dim); font-size: 1rem; line-height: 1.5; margin-top: 0.25rem; }
 
+.key, .key span { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; }
+.key span { gap: 0.5rem; }
+.key svg { width: 1.125rem; flex: none; }
+
 /* Drawings */
 .sky { background: var(--night); border-radius: 14px 20px 12px 22px; }
 .shade { fill: var(--night); opacity: 0.88; }
